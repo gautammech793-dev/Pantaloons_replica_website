@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Products Page</title>
+  <link rel="stylesheet" href="Style sheet.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" >
+  <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.9.2/dist/umd/popper.min.js" ></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.min.js" ></script></head>
+<body>
+<!--Announcement-->
+<div>
+  <marquee behavior="scroll" scrollamount="10" direction="left">Celebrate with GST 2.0 Savings - 100% GST benefit passed on to you. Avail GST benefits on tagged merchandise. Final discount details are available on the checkout page. T&C Apply</marquee>
+</div>
+  <!-- Navbar -->
+   <nav class="navbar sticky-top navbar-expand-lg navbar-light" id="navbar" style="background-color: #00695c;" >
+   <div class="container-fluid">
+    <img src="logo_p_.png" alt="logo" style="height:30px;width: 30px;">
+    <a class="navbar-brand ps-2" href="#"><h3>Pantaloons</h3></a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-expanded="false" >
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+      <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+       <li class="nav-item">
+         <a class="nav-link" href="Home.html">Home</a>
+        </li>        
+                
+        <li class="nav-item">
+          <a class="nav-link" href="mens.html">Mens</a>
+        </li>
+        
+        <li class="nav-item">
+          <a class="nav-link" href="womens.html">Womens</a>
+        </li>
+            
+        <li class="nav-item">
+          <a class="nav-link" href="kids.html">Kids</a>
+        </li>
+            
+      <li class="nav-item">
+         <a class="nav-link" href="new arrivals.html">New Arrivals</a>
+        </li>
+        
+        <li class="nav-item">
+          <a class="nav-link" href="Sales.html">Sales</a>
+        </li>    
+       <li class="nav-item"><a class="nav-link" href="wishlist.html"><i class="fa-regular fa-heart" style="color: white; font-size: 20px; "> </i></a></li>
+        <li class="nav-item"><a class="nav-link" href="user login page.html"><i class="fa-solid fa-user" style="color: white; font-size: 20px; "> </i></a></li>
+        <li class="nav-item"><a class="nav-link" href="bag.html"><i class="fa-solid fa-cart-shopping" style="color: white; font-size: 20px; "> </i></a></li>
+      </ul>
+      </div>
+  </div>
+</nav>
+
+  <div class="container py-5">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+      <h2>🛍️ Product Page</h2>
+      <a href="wishlist.html" class="btn btn-outline-dark">View Wishlist ❤️</a>
+    </div>
+
+    <div class="row" id="product-list">
+      <!-- Products will load here -->
+    </div>
+  </div>
+
+  <div class="wishlist-popup" id="popupMsg">Product added to wishlist ❤️</div>
+
+  <script>
+    const products = [
+      { id: 51, name: "Wireless Headphones", price: 99, image: "https://via.placeholder.com/200" },
+      { id: 52, name: "Smart Watch", price: 199, image: "https://via.placeholder.com/200" },
+      { id: 53, name: "Bluetooth Speaker", price: 59, image: "https://via.placeholder.com/200" },
+      { id: 54, name: "Gaming Mouse", price: 49, image: "https://via.placeholder.com/200" }
+    ];
+
+    const productList = document.getElementById("product-list");
+    const popup = document.getElementById("popupMsg");
+
+    // Load products
+    products.forEach(p => {
+      productList.innerHTML += `
+        <div class="col-md-3 mb-4">
+          <div class="card product-card p-3">
+            <img src="${p.image}" class="card-img-top" alt="${p.name}">
+            <div class="card-body text-center">
+              <h5>${p.name}</h5>
+              <p>$${p.price}</p>
+              <button class="btn btn-outline-danger" onclick="addToWishlist(${p.id})">Add to Wishlist ❤️</button>
+            </div>
+          </div>
+        </div>`;
+    });
+
+    // Add to wishlist
+    function addToWishlist(id) {
+      let wishlist = JSON.parse(localStorage.getItem("wishlist")) || [];
+      const product = products.find(p => p.id === id);
+      if (!wishlist.some(item => item.id === id)) {
+        wishlist.push(product);
+        localStorage.setItem("wishlist", JSON.stringify(wishlist));
+        showPopup("Product added to wishlist ❤️");
+      } else {
+        showPopup("Already in wishlist!");
+      }
+    }
+
+    // Popup function
+    function showPopup(msg) {
+      popup.textContent = msg;
+      popup.style.display = "block";
+      setTimeout(() => popup.style.display = "none", 2000);
+    }
+  </script>
+<!-- Footer -->
+  <footer>
+    <div>
+      <h4>About Us</h4>
+      <p>Pantaloons is your one-stop destination for fashion and lifestyle products.</p>
+      <ul>
+      <li><a href="https://www.facebook.com/pantaloons/" style="color:#69ebdb;" target="_blank">
+     <span><i class="fa-brands fa-facebook-f" style="font-size: 30px;"></i><a style="padding-left: 35px;" href="https://www.facebook.com/pantaloons/" style="color:#69ebdb;"> Facebook</a> </a></span></li>
+      <li><a href="https://x.com/pantaloonsindia" style="color:#69ebdb;" target="_blank">
+     <span><i class="fa-brands fa-twitter" style="font-size: 30px;"></i><a style="padding-left: 25px;" href="https://x.com/pantaloonsindia" style="color:#69ebdb;"> Twitter</a></a></span></li>
+      <li><a href="https://www.instagram.com/pantaloonsfashion/" style="color:#69ebdb;" target="_blank">
+     <span><i class="fa-brands fa-instagram" style="font-size: 30px;"> </i><a style="padding-left: 35px;" href="https://www.instagram.com/pantaloonsfashion/" style="color:#69ebdb;">Instagram</a></a></span></li>
+      <li><a href="https://www.youtube.com/PantaloonsFashion" style="color:#69ebdb;" target="_blank">
+     <span><i class="fa-brands fa-youtube" style="font-size: 30px;"> </i><a style="padding-left: 30px;" href="https://www.youtube.com/PantaloonsFashion" style="color:#69ebdb;">Youtube</a></a></span></li>
+ </div>
+  
+   </ul>
+    <div>
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="About us.html">About Us</a></li>
+        <li><a href="faq.html">FAQs</a></li>
+        <li><a href="storelocater.html">Store Locator</a></li>
+        <li><a href="track order.html">Track order</a></li>
+        <li><a href="Green cards.html">Green Cards</a></li>
+        <li><a href="Quick connect.html">Quick Connect</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Section</h4>
+      <ul>
+        <li><a href="mens.html">Mens</a></li>
+        <li><a href="womens.html">Womens</a></li>
+        <li><a href="kids.html">Kids</a></li>
+        <li><a href="new arrivals.html">New Arrivals</a></li>
+        <li><a href="Sales.html">Sales</a></li>
+      </ul>
+    </div>
+  </footer>
+  <div class="footer">
+
+<span>Privacy policy </span>
+<span>Copyright Aditya Birla Fashion & Retail Limited. All Rights Reserved.</span>
+<span>Terms & Conditions</span>
+  </div>
+
+</body>
+</html>

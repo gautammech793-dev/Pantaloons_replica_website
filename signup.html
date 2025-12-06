@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Signup Form </title>
+<link rel="stylesheet" href="Style sheet.css">
+</head>
+<body>
+<div class="Register-container">
+
+<div class="sign-up-card">
+  <h1 style="font-weight: bold; text-align: center;">Pantaloons</h1>
+<form id="myForm">
+  
+  <h2>Sign Up / Register</h2>
+
+  <label for="name">Full Name</label>
+  <input type="text" id="name" placeholder="Enter your name">
+  <div class="error" id="nameError"></div>
+
+  <label for="email">Email</label>
+  <input type="email" id="email" placeholder="Enter your email">
+  <div class="error" id="emailError"></div>
+
+  <label for="phone">Phone</label>
+  <input type="text" id="phone" placeholder="Enter your phone number">
+  <div class="error" id="phoneError"></div>
+
+  <label for="password">Password</label>
+  <input type="password" id="password" placeholder="Enter password">
+  <div class="error" id="passwordError"></div>
+
+  <label for="confirmPassword">Confirm Password</label>
+  <input type="password" id="confirmPassword" placeholder="Confirm password">
+  <div class="error" id="confirmPasswordError"></div>
+
+  <button type="submit">Submit</button>
+  <div class="success" id="successMessage"></div>
+
+  <p>Already have an account? <a href="user login page.html"><elit style="color: blue;">Log in</elit></a></p>
+</form>
+</div>
+</div>
+</div>
+
+
+<script>
+  const form = document.getElementById("myForm");
+
+// Error message elements
+const nameError = document.getElementById("nameError");
+const emailError = document.getElementById("emailError");
+const phoneError = document.getElementById("phoneError");
+const passwordError = document.getElementById("passwordError");
+const confirmPasswordError = document.getElementById("confirmPasswordError");
+const successMessage = document.getElementById("successMessage");
+
+// Validation function
+form.addEventListener("submit", function(e){
+  e.preventDefault(); // Prevent form submission
+  let isValid = true;
+
+  // Clear previous errors
+  nameError.textContent = "";
+  emailError.textContent = "";
+  phoneError.textContent = "";
+  passwordError.textContent = "";
+  confirmPasswordError.textContent = "";
+  successMessage.textContent = "";
+
+  // Name validation
+  const name = document.getElementById("name").value.trim();
+  if(name === ""){
+    nameError.textContent = "Name is required";
+    isValid = false;
+  }
+
+  // Email validation
+  const email = document.getElementById("email").value.trim();
+  const emailPattern = /^[^ ]+@[^ ]+\.[a-z]{2,3}$/;
+  if(email === ""){
+    emailError.textContent = "Email is required";
+    isValid = false;
+  } else if(!email.match(emailPattern)){
+    emailError.textContent = "Invalid email format";
+    isValid = false;
+  }
+
+  // Phone validation (numeric, 10 digits)
+  const phone = document.getElementById("phone").value.trim();
+  const phonePattern = /^[0-9]{10}$/;
+  if(phone === ""){
+    phoneError.textContent = "Phone number is required";
+    isValid = false;
+  } else if(!phone.match(phonePattern)){
+    phoneError.textContent = "Phone number must be 10 digits";
+    isValid = false;
+  }
+
+  // Password validation
+  const password = document.getElementById("password").value;
+  if(password === ""){
+    passwordError.textContent = "Password is required";
+    isValid = false;
+  } else if(password.length < 6){
+    passwordError.textContent = "Password must be at least 6 characters";
+    isValid = false;
+  }
+
+  // Confirm password validation
+  const confirmPassword = document.getElementById("confirmPassword").value;
+  if(confirmPassword !== password){
+    confirmPasswordError.textContent = "Passwords do not match";
+    isValid = false;
+  }
+
+  // Success message
+  if(isValid){
+    successMessage.textContent = "✅ Form submitted successfully!";
+    form.reset();
+  }
+});
+
+</script>
+
+</body>
+</html>
